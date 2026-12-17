@@ -36,13 +36,17 @@ async function api(a, p) {
     throw new Error("Server not reachable. Check API connection.");
   }
 
-  let j;
+let j;
 
-  try {
-    j = await r.json();
-  } catch (e) {
-    throw new Error("Invalid server response (" + r.status + ")");
-  }
+try {
+  j = await r.json();
+} catch (e) {
+  throw new Error("Invalid server response (" + r.status + ")");
+}
+
+if (!r.ok) {
+  throw new Error(j.err || "HTTP server error (" + r.status + ")");
+}
 
   if (!j.ok) {
     const e = new Error(j.err || "Server error");
