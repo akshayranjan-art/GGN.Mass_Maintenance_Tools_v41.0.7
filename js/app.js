@@ -12,10 +12,44 @@ const DEV = (() => { let v = lsGet("mmt_dev", ""); if (!v) { v = Array.from(cryp
 const LEAD = "No password needed. Your copy is locked to your MSID and works for <b><span data-days>5</span> days</b>.";
 
 function toast(m) { const t = $("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 3000); }
+const API_URL =
+  location.hostname.endsWith("github.io")
+    ? "https://ndbmassmaintenancetoolseclipsev3407.vercel.app/api/x"
+    : "/api/x";
+
 async function api(a, p) {
-  const r = await fetch("/api/x", { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ a, p: p || {} }) });
-  const j = await r.json().catch(() => ({ ok: 0, err: "Server not reachable" }));
-  if (!j.ok) { const e = new Error(j.err || "Error"); e.code = j.code; throw e; }
+  let r;
+
+  try {
+    r = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "text/plain"
+      },
+      body: JSON.stringify({
+        a,
+        p: p || {}
+      }),
+      cache: "no-store"
+    });
+  } catch (e) {
+    throw new Error("Server not reachable. Check API connection.");
+  }
+
+  let j;
+
+  try {
+    j = await r.json();
+  } catch (e) {
+    throw new Error("Invalid server response (" + r.status + ")");
+  }
+
+  if (!j.ok) {
+    const e = new Error(j.err || "Server error");
+    e.code = j.code;
+    throw e;
+  }
+
   return j.r;
 }
 const niceTill = (s) => { const d = new Date(String(s).replace(" ", "T")); return isNaN(d) ? s : d.toLocaleString("en-GB", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }); };
