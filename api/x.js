@@ -11,7 +11,7 @@ const ROOT = process.cwd();
 const rd = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 
 let sql = null, ready = null, core = null;
-const q = (text, params) => sql(text, params || []);
+const q = (text, params) => sql.query(text, params || []);
 function init() {
   if (!ready) ready = (async () => {
     await q('CREATE TABLE IF NOT EXISTS mmt_kv (k text PRIMARY KEY, v text NOT NULL, exp timestamptz)');
