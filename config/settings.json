@@ -1,7 +1,7 @@
 {
  "_help": "Change only these values, upload to GitHub and Vercel updates itself. Most of them can also be changed from the Control Room > Settings.",
  "toolName": "MASS MAINTENANCE TOOLS",
- "version": "v34.0.7",
+ "version": "v41.0.7",
  "copyHours": 120,
  "_copyHours": "How many hours a downloaded Excel copy works (120 = 5 days).",
  "portalTill": "2030-12-31",
@@ -11,7 +11,7 @@
  "_clockLock": "true = copy locks if the PC date is moved back.",
  "logDays": 9125,
  "_logDays": "How long the login log is kept (9125 = 25 years).",
- "excelFile": "Mass_Maintenance_Tools_v34.0.7.xlsm",
+ "excelFile": "Mass_Maintenance_Tools_v41.0.7.xlsm",
  "_excelFile": "Keep the Excel with this exact name in the template/ folder.",
  "hub": {
   "on": true,
