@@ -67,6 +67,25 @@ function load() {
   return core;
 }
 export default async function handler(req, res) {
+   const allowedOrigins = [
+  "https://akshayranjan-art.github.io",
+  "https://ndbmassmaintenancetoolseclipsev3407.vercel.app"
+];
+
+const origin = req.headers.origin || "";
+
+if (allowedOrigins.includes(origin)) {
+  res.setHeader("Access-Control-Allow-Origin", origin);
+  res.setHeader("Vary", "Origin");
+}
+
+res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
+res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+
+if (req.method === "OPTIONS") {
+  return res.status(204).end();
+}
+
   res.setHeader('Cache-Control', 'no-store');
   try {
     if (!DB) throw Object.assign(new Error('Database not connected. In Vercel open Storage → connect Neon → Redeploy.'), { code: 500 });
