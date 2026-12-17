@@ -1,4 +1,4 @@
-/* Mass Maintenance Tools v34.0.7 · OPTUM Alpha NextGen Eclipse · server (Vercel + Neon)
+/* Mass Maintenance Tools v41.0.7 · OPTUM Alpha NextGen Eclipse · server (Vercel + Neon)
    Uses the same Neon database as Blended DRG, with its own tables (mmt_*).
    No need to change this file. Settings: config/settings.json · Users/Admin: Control Room V7.7.7 */
 import { neon } from '@neondatabase/serverless';
@@ -62,7 +62,7 @@ function load() {
   const SET = JSON.parse(rd('config/settings.json'));
   const USERS = JSON.parse(rd('config/users.json')).users;
   const makeCore = new Function(rd('js/core.js') + '\nreturn makeCore;')();
-  const stamp = (inner) => stampXlsm(fs.readFileSync(path.join(ROOT, 'template', SET.excelFile || 'Mass_Maintenance_Tools_v34.0.7.xlsm')), inner).toString('base64');
+  const stamp = (inner) => stampXlsm(fs.readFileSync(path.join(ROOT, 'template', SET.excelFile || 'Mass_Maintenance_Tools_v41.0.7.xlsm')), inner).toString('base64');
   core = makeCore(store, USERS, { settings: SET, onLog: hubSender(SET), controlKey: CKEY.length >= 12 ? CKEY : '', stamp });
   return core;
 }
